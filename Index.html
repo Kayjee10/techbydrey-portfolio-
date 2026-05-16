@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech By Drey — Premium Gadgets & Starlink | Computer Village, Ikeja</title>
+<meta name="description" content="Tech By Drey — Your trusted plug for premium smartphones, laptops, Starlink devices & accessories in Computer Village, Ikeja. Nationwide delivery across Nigeria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #2563EB;
+    --blue-light: #3B82F6;
+    --purple: #7C3AED;
+    --purple-light: #8B5CF6;
+    --cyan: #06B6D4;
+    --cyan-glow: rgba(6,182,212,0.4);
+    --blue-glow: rgba(37,99,235,0.4);
+    --purple-glow: rgba(124,58,237,0.35);
+    --bg: #060810;
+    --bg2: #0B0F1A;
+    --bg3: #0F1525;
+    --surface: rgba(255,255,255,0.04);
+    --surface2: rgba(255,255,255,0.07);
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(6,182,212,0.2);
+    --text: #F0F4FF;
+    --text2: #94A3B8;
+    --text3: #64748B;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  h1,h2,h3,h4,h5 { font-family: 'Syne', sans-serif; }
+
+  a { text-decoration: none; color: inherit; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(var(--blue), var(--purple)); border-radius: 4px; }
+
+  /* ══════════════════════════════════════════
+     NAVBAR
+  ══════════════════════════════════════════ */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 900;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(6,8,16,0.7);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+
+  nav.scrolled {
+    padding: 0.7rem 2rem;
+    background: rgba(6,8,16,0.92);
+    border-bottom-color: var(--border2);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    letter-spacing: -0.02em;
+  }
+
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    box-shadow: 0 0 20px var(--blue-glow);
+  }
+
+  .logo-text span { color: var(--cyan); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text2);
+    transition: color 0.2s;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: white !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    box-shadow: 0 0 20px var(--blue-glow);
+    transition: opacity 0.2s, box-shadow 0.2s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.9; box-shadow: 0 0 30px var(--blue-glow) !important; color: white !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(6,8,16,0.98);
+    backdrop-filter: blur(30px);
+    padding: 5rem 2rem 2rem;
+    z-index: 850;
+    border-bottom: 1px solid var(--border2);
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .mobile-menu.open { transform: translateY(0); display: block; }
+
+  .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
+  .mobile-menu a { font-size: 1.1rem; font-weight: 500; color: var(--text2); }
+
+  /* ══════════════════════════════════════════
+     HERO
+  ══════════════════════════════════════════ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 8rem 2rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(37,99,235,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 70%, rgba(124,58,237,0.1) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(6,182,212,0.08) 0%, transparent 50%);
+  }
+
+  /* GRID LINES */
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+  }
+
+  /* FLOATING ORBS */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: orb-float 8s ease-in-out infinite;
+  }
+
+  .orb-1 { width: 400px; height: 400px; background: var(--blue); top: -100px; right: 5%; animation-delay: 0s; }
+  .orb-2 { width: 300px; height: 300px; background: var(--purple); bottom: 0; right: 25%; animation-delay: -3s; }
+  .orb-3 { width: 250px; height: 250px; background: var(--cyan); top: 30%; left: -80px; animation-delay: -5s; }
+
+  @keyframes orb-float {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(6,182,212,0.1);
+    border: 1px solid rgba(6,182,212,0.25);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--cyan);
+    margin-bottom: 1.5rem;
+    animation: fade-up 0.7s ease both;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--cyan);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+    box-shadow: 0 0 8px var(--cyan);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fade-up 0.7s 0.1s ease both;
+  }
+
+  .hero h1 .grad {
+    background: linear-gradient(135deg, var(--blue-light) 0%, var(--cyan) 50%, var(--purple-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--text2);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+    animation: fade-up 0.7s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    animation: fade-up 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 30px var(--blue-glow), 0 4px 20px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.15));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px var(--blue-glow), 0 8px 30px rgba(0,0,0,0.4); }
+  .btn-primary:hover::after { opacity: 1; }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--surface);
+    color: var(--text);
+    padding: 0.85rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover { border-color: var(--cyan); color: var(--cyan); background: rgba(6,182,212,0.08); }
+
+  .btn-snap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,252,0,0.1);
+    color: #FFFC00;
+    padding: 0.85rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border: 1px solid rgba(255,252,0,0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-snap:hover { background: rgba(255,252,0,0.18); box-shadow: 0 0 20px rgba(255,252,0,0.2); }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fade-up 0.8s 0.4s ease both;
+  }
+
+  .hero-device-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .hero-info-pills {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .info-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(15,21,37,0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border2);
+    border-radius: 100px;
+    padding: 0.55rem 1.1rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3), 0 0 16px var(--blue-glow);
+  }
+
+  .pill-icon { font-size: 0.95rem; }
+  .pill-text { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+  .pill-text span { color: var(--cyan); }
+
+  .hero-main-device {
+    width: 220px;
+    height: 380px;
+    background: linear-gradient(145deg, #1a2035, #0f1525);
+    border-radius: 36px;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow:
+      0 0 80px rgba(37,99,235,0.25),
+      0 0 160px rgba(124,58,237,0.15),
+      inset 0 1px 1px rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+  }
+
+  .device-screen {
+    width: 180px;
+    height: 300px;
+    background: linear-gradient(135deg, #0d1b3e 0%, #1a0b3e 50%, #0b2a3e 100%);
+    border-radius: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .device-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(6,182,212,0.2), transparent 60%);
+  }
+
+  .device-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: white;
+    z-index: 1;
+  }
+
+  .device-logo span { color: var(--cyan); }
+
+  .device-tagline {
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    z-index: 1;
+  }
+
+  .device-stats {
+    display: flex;
+    gap: 0.75rem;
+    z-index: 1;
+    margin-top: 0.5rem;
+  }
+
+  .d-stat {
+    text-align: center;
+    background: rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .d-stat-val { font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700; color: var(--cyan); }
+  .d-stat-label { font-size: 0.55rem; color: rgba(255,255,255,0.4); }
+
+  /* ══════════════════════════════════════════
+     STATS BAR
+  ══════════════════════════════════════════ */
+  .stats-bar {
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--surface);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem 3rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stats-inner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--cyan), var(--blue), var(--purple), transparent);
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--blue-light), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label { font-size: 0.85rem; color: var(--text2); margin-top: 0.25rem; }
+
+  /* ══════════════════════════════════════════
+     SECTION BASE
+  ══════════════════════════════════════════ */
+  section { padding: 6rem 2rem; position: relative; }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--cyan);
+    margin-bottom: 1rem;
+  }
+
+  .section-tag::before, .section-tag::after {
+    content: '';
+    display: block;
+    width: 20px;
+    height: 1px;
+    background: var(--cyan);
+    opacity: 0.5;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--text2);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  .section-header { margin-bottom: 3.5rem; }
+
+  /* ══════════════════════════════════════════
+     PRODUCTS SECTION
+  ══════════════════════════════════════════ */
+  .products { background: var(--bg2); }
+
+  .products-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(37,99,235,0.06), transparent 60%);
+  }
+
+  .category-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .tab {
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .tab.active, .tab:hover {
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 0 20px var(--blue-glow);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+    cursor: pointer;
+    position: relative;
+    group: true;
+  }
+
+  .product-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(124,58,237,0.08));
+    opacity: 0;
+    transition: opacity 0.4s;
+    z-index: 0;
+  }
+
+  .product-card:hover { transform: translateY(-8px); border-color: rgba(6,182,212,0.25); box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(6,182,212,0.1); }
+  .product-card:hover::before { opacity: 1; }
+
+  .product-img {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(145deg, #0f1a35, #1a0f35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(6,182,212,0.1), transparent 70%);
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    z-index: 1;
+  }
+
+  .badge-new { background: rgba(6,182,212,0.15); color: var(--cyan); border: 1px solid rgba(6,182,212,0.3); }
+  .badge-used { background: rgba(124,58,237,0.15); color: var(--purple-light); border: 1px solid rgba(124,58,237,0.3); }
+  .badge-hot { background: rgba(239,68,68,0.15); color: #F87171; border: 1px solid rgba(239,68,68,0.3); }
+
+  .product-body { padding: 1.25rem; position: relative; z-index: 1; }
+
+  .product-category { font-size: 0.72rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+
+  .product-name { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text); }
+
+  .product-specs { font-size: 0.8rem; color: var(--text2); margin-bottom: 1rem; line-height: 1.5; }
+
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+
+  .product-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--blue-light), var(--cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .product-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .product-btn:hover { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 15px var(--blue-glow); }
+
+  /* ══════════════════════════════════════════
+     WHY CHOOSE US
+  ══════════════════════════════════════════ */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .why-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .why-card:hover { border-color: rgba(37,99,235,0.2); transform: translateY(-5px); box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
+  .why-card:hover::before { transform: scaleX(1); }
+
+  .why-icon {
+    width: 52px; height: 52px;
+    background: linear-gradient(135deg, rgba(37,99,235,0.15), rgba(124,58,237,0.15));
+    border: 1px solid rgba(37,99,235,0.2);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .why-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .why-card p { font-size: 0.875rem; color: var(--text2); line-height: 1.6; }
+
+  /* ══════════════════════════════════════════
+     STARLINK SECTION
+  ══════════════════════════════════════════ */
+  .starlink {
+    background: var(--bg2);
+    overflow: hidden;
+  }
+
+  .starlink-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 50%, rgba(6,182,212,0.08), transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 50%, rgba(37,99,235,0.08), transparent 60%);
+  }
+
+  /* STARFIELD */
+  .starfield {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    opacity: 0.5;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur, 3s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; }
+    50% { opacity: 0.8; }
+  }
+
+  .starlink-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .starlink-visual {
+    display: flex;
+    justify-content: center;
+    position: relative;
+  }
+
+  .dish-container {
+    width: 280px;
+    height: 280px;
+    position: relative;
+  }
+
+  .dish-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(6,182,212,0.15);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: ring-pulse 3s ease-in-out infinite;
+  }
+
+  .dish-ring:nth-child(1) { width: 100%; height: 100%; animation-delay: 0s; }
+  .dish-ring:nth-child(2) { width: 75%; height: 75%; animation-delay: -1s; border-color: rgba(6,182,212,0.2); }
+  .dish-ring:nth-child(3) { width: 50%; height: 50%; animation-delay: -2s; border-color: rgba(6,182,212,0.3); }
+
+  @keyframes ring-pulse {
+    0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.02); }
+  }
+
+  .dish-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    box-shadow: 0 0 60px var(--cyan-glow), 0 0 120px rgba(6,182,212,0.2);
+    animation: dish-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes dish-glow {
+    0%, 100% { box-shadow: 0 0 60px var(--cyan-glow), 0 0 120px rgba(6,182,212,0.2); }
+    50% { box-shadow: 0 0 80px var(--cyan-glow), 0 0 160px rgba(6,182,212,0.3); }
+  }
+
+  .starlink-features {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .starlink-feat {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text2);
+  }
+
+  .feat-check {
+    width: 24px; height: 24px;
+    background: rgba(6,182,212,0.1);
+    border: 1px solid rgba(6,182,212,0.25);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cyan);
+    font-size: 0.7rem;
+    flex-shrink: 0;
+  }
+
+  .speed-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(6,182,212,0.08);
+    border: 1px solid rgba(6,182,212,0.2);
+    border-radius: 12px;
+    padding: 0.75rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .speed-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--cyan); }
+  .speed-info { font-size: 0.8rem; color: var(--text2); }
+
+  /* ══════════════════════════════════════════
+     DELIVERY SECTION
+  ══════════════════════════════════════════ */
+  .delivery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .delivery-card {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: all 0.35s ease;
+  }
+
+  .delivery-card:hover { border-color: rgba(37,99,235,0.3); background: var(--surface2); transform: translateY(-5px); }
+
+  .delivery-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    filter: drop-shadow(0 0 10px rgba(37,99,235,0.5));
+  }
+
+  .delivery-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .delivery-card p { font-size: 0.85rem; color: var(--text2); line-height: 1.6; }
+
+  /* MAP STYLE */
+  .delivery-map {
+    margin-top: 3rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .nigeria-map {
+    width: 180px;
+    height: 180px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .map-shape {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(37,99,235,0.15), rgba(6,182,212,0.1));
+    border: 1px solid rgba(6,182,212,0.2);
+    border-radius: 30% 60% 50% 40% / 40% 50% 60% 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+    animation: map-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes map-pulse {
+    0%, 100% { box-shadow: 0 0 30px rgba(6,182,212,0.1); }
+    50% { box-shadow: 0 0 60px rgba(6,182,212,0.2); }
+  }
+
+  .map-dot {
+    position: absolute;
+    width: 10px; height: 10px;
+    background: var(--cyan);
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.5);
+    box-shadow: 0 0 10px var(--cyan);
+  }
+
+  .map-dot.d1 { top: 30%; left: 35%; }
+  .map-dot.d2 { top: 50%; right: 25%; }
+  .map-dot.d3 { bottom: 30%; left: 50%; }
+  .map-dot.d4 { top: 20%; right: 35%; }
+  .map-dot.d5 { bottom: 20%; left: 30%; }
+
+  .delivery-map-text h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .delivery-map-text p { color: var(--text2); font-size: 0.9rem; line-height: 1.7; max-width: 420px; }
+
+  /* ══════════════════════════════════════════
+     TESTIMONIALS
+  ══════════════════════════════════════════ */
+  .testimonials { background: var(--bg3); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .testimonial-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.35s ease;
+    position: relative;
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    font-size: 4rem;
+    font-family: 'Syne', sans-serif;
+    color: var(--blue);
+    opacity: 0.2;
+    line-height: 1;
+  }
+
+  .testimonial-card:hover { border-color: rgba(37,99,235,0.25); box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+
+  .stars { color: #FBBF24; font-size: 0.85rem; margin-bottom: 1rem; }
+
+  .testimonial-card p { font-size: 0.9rem; color: var(--text2); line-height: 1.7; margin-bottom: 1.5rem; }
+
+  .reviewer { display: flex; align-items: center; gap: 0.75rem; }
+
+  .reviewer-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .reviewer-name { font-size: 0.875rem; font-weight: 600; }
+  .reviewer-loc { font-size: 0.75rem; color: var(--text3); }
+
+  /* ══════════════════════════════════════════
+     CONTACT SECTION
+  ══════════════════════════════════════════ */
+  .contact { background: var(--bg2); }
+
+  .contact-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 100%, rgba(124,58,237,0.08), transparent 60%);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    position: relative;
+    z-index: 2;
+  }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 2.5rem;
+  }
+
+  .contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-icon-box {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, rgba(37,99,235,0.15), rgba(124,58,237,0.15));
+    border: 1px solid rgba(37,99,235,0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-info-text strong { display: block; font-size: 0.8rem; color: var(--text3); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+  .contact-info-text span { font-size: 0.95rem; color: var(--text); }
+
+  .contact-btns { display: flex; flex-direction: column; gap: 0.85rem; }
+
+  .contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 1rem 1.5rem;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    text-decoration: none;
+    color: white;
+  }
+
+  .contact-btn.call {
+    background: linear-gradient(135deg, #059669, #10B981);
+    box-shadow: 0 0 25px rgba(16,185,129,0.3);
+  }
+
+  .contact-btn.call:hover { box-shadow: 0 0 40px rgba(16,185,129,0.4); transform: translateY(-2px); }
+
+  .contact-btn.snap {
+    background: linear-gradient(135deg, #B7850A, #EAB308);
+    box-shadow: 0 0 25px rgba(234,179,8,0.2);
+    color: #000;
+  }
+
+  .contact-btn.snap:hover { box-shadow: 0 0 40px rgba(234,179,8,0.3); transform: translateY(-2px); }
+
+  .contact-btn.chat {
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    box-shadow: 0 0 25px var(--blue-glow);
+  }
+
+  .contact-btn.chat:hover { box-shadow: 0 0 40px var(--blue-glow); transform: translateY(-2px); }
+
+  .contact-btn .btn-icon { font-size: 1.3rem; }
+
+  .contact-map-widget {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    height: 300px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .map-widget-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  .map-pin-card {
+    background: rgba(15,21,37,0.95);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border2);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 50px rgba(6,182,212,0.15);
+  }
+
+  .pin-icon { font-size: 2.5rem; margin-bottom: 0.5rem; display: block; }
+  .map-pin-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .map-pin-card p { font-size: 0.85rem; color: var(--cyan); }
+
+  /* ══════════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════════ */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 4rem 2rem 2rem;
+  }
+
+  .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand p { font-size: 0.875rem; color: var(--text2); margin-top: 1rem; line-height: 1.7; max-width: 280px; }
+
+  .footer-socials {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .social-btn {
+    width: 38px; height: 38px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+  }
+
+  .social-btn:hover { border-color: var(--cyan); background: rgba(6,182,212,0.1); }
+
+  .footer-col h4 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text); margin-bottom: 1.25rem; }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-links a { font-size: 0.875rem; color: var(--text2); transition: color 0.2s; }
+  .footer-links a:hover { color: var(--cyan); }
+
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .footer-bottom p { font-size: 0.8rem; color: var(--text3); }
+  .footer-bottom span { color: var(--cyan); }
+
+  /* ══════════════════════════════════════════
+     ANIMATIONS
+  ══════════════════════════════════════════ */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ══════════════════════════════════════════
+     GLOW LINE DIVIDER
+  ══════════════════════════════════════════ */
+  .glow-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue), var(--cyan), var(--purple), transparent);
+    opacity: 0.3;
+    margin: 0;
+  }
+
+  /* ══════════════════════════════════════════
+     MOBILE RESPONSIVE
+  ══════════════════════════════════════════ */
+  @media (max-width: 1024px) {
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .delivery-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-container { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-visual { order: -1; }
+    .hero-main-device { width: 180px; height: 310px; }
+
+    .stats-inner { padding: 1.5rem; gap: 1.5rem; }
+
+    section { padding: 4rem 1.5rem; }
+
+    .starlink-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .starlink-visual { display: none; }
+
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+    .why-grid { grid-template-columns: 1fr; }
+    .delivery-grid { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+
+    .delivery-map { flex-direction: column; gap: 1.5rem; text-align: center; }
+
+    .hero-btns { justify-content: flex-start; }
+  }
+
+  @media (max-width: 480px) {
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .delivery-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; align-items: flex-start; }
+    .hero-btns .btn-primary,
+    .hero-btns .btn-outline,
+    .hero-btns .btn-snap { width: 100%; justify-content: center; }
+    .category-tabs { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">⚡</div>
+    <div class="logo-text">Tech By <span>Drey</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#starlink">Starlink</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#about">Why Us</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#products" onclick="toggleMenu()">Products</a></li>
+    <li><a href="#starlink" onclick="toggleMenu()">Starlink</a></li>
+    <li><a href="#delivery" onclick="toggleMenu()">Delivery</a></li>
+    <li><a href="#about" onclick="toggleMenu()">Why Us</a></li>
+    <li><a href="#contact" onclick="toggleMenu()">Contact Us</a></li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Nigeria's Trusted Gadget Plug
+      </div>
+      <h1>Your Trusted Plug For <span class="grad">Premium Gadgets</span> & Starlink Devices</h1>
+      <p>Tech By Drey delivers quality smartphones, laptops, accessories, and Starlink devices nationwide from Computer Village, Ikeja. New & fairly used — all verified, all premium.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">
+          🛍️ Shop Now
+        </a>
+        <a href="tel:08133710778" class="btn-outline">
+          📞 Call Now
+        </a>
+        <a href="https://snapchat.com/add/raheem_snaps" target="_blank" class="btn-snap">
+          👻 Snapchat
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-device-wrap">
+        <div class="hero-main-device">
+          <div class="device-screen">
+            <div class="device-logo">Tech By <span>Drey</span></div>
+            <div class="device-tagline">Premium Gadgets</div>
+            <div class="device-stats">
+              <div class="d-stat">
+                <div class="d-stat-val">500+</div>
+                <div class="d-stat-label">Clients</div>
+              </div>
+              <div class="d-stat">
+                <div class="d-stat-val">100%</div>
+                <div class="d-stat-label">Legit</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-info-pills">
+          <div class="info-pill">
+            <span class="pill-icon">📱</span>
+            <span class="pill-text">iPhone 16 Pro <span>In Stock</span></span>
+          </div>
+          <div class="info-pill">
+            <span class="pill-icon">🚚</span>
+            <span class="pill-text"><span>Nationwide</span> Delivery</span>
+          </div>
+          <div class="info-pill">
+            <span class="pill-icon">🛰️</span>
+            <span class="pill-text">Starlink <span>Available</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-num counter" data-target="500">0</div>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-num counter" data-target="36">0</div>
+      <div class="stat-label">States Delivered To</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-num counter" data-target="1000">0</div>
+      <div class="stat-label">Devices Sold</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-3">
+      <div class="stat-num">5★</div>
+      <div class="stat-label">Customer Rating</div>
+    </div>
+  </div>
+</div>
+
+<div class="glow-line"></div>
+
+<!-- ═══════════════════════════════════════
+     PRODUCTS
+═══════════════════════════════════════ -->
+<section class="products" id="products">
+  <div class="products-bg"></div>
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-tag">Our Inventory</div>
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-sub">All devices are quality-checked. New and fairly-used options available at the best prices in Computer Village.</p>
+    </div>
+
+    <div class="category-tabs reveal">
+      <div class="tab active">All Products</div>
+      <div class="tab">iPhones</div>
+      <div class="tab">Android</div>
+      <div class="tab">MacBooks</div>
+      <div class="tab">Laptops</div>
+      <div class="tab">Starlink</div>
+      <div class="tab">Accessories</div>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <div class="product-img">
+          📱
+          <div class="product-badge badge-new">Brand New</div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Smartphone</div>
+          <div class="product-name">iPhone 16 Pro Max</div>
+          <div class="product-specs">6.9" Super Retina · A18 Pro · 256GB · Titanium</div>
+          <div class="product-footer">
+            <div class="product-price">Call for Price</div>
+            <div class="product-btn" onclick="callNow()">Order Now</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-img">
+          📱
+          <div class="product-badge badge-used">Fairly Used</div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Smartphone</div>
+          <div class="product-name">iPhone 15 Pro</div>
+          <div class="product-specs">6.1" OLED · A17 Pro · 128GB · Grade A</div>
+          <div class="product-footer">
+            <div class="product-price">Call for Price</div>
+            <div class="product-btn" onclick="callNow()">Order Now</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-img">
+          📱
+          <div class="product-badge badge-hot">🔥 Hot Deal</div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Android</div>
+          <div class="product-name">Samsung Galaxy S25 Ultra</div>
+          <div class="product-specs">6.9" Dynamic AMOLED · Snapdragon 8 Elite · 512GB</div>
+          <div class="product-footer">
+            <div class="product-price">Call for Price</div>
+            <div class="product-btn" onclick="callNow()">Order Now</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-img">
+          💻
+          <div class="product-badge badge-new">Brand New</div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Laptop</div>
+          <div class="product-name">MacBook Pro M4</div>
+          <div class="product-specs">14" Liquid Retina XDR · M4 Pro · 16GB · 512GB SSD</div>
+          <div class="product-footer">
+            <div class="product-price">Call for Price</div>
+            <div class="product-btn" onclick="callNow()">Order Now</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal">
+        <div class="product-img">
+          💻
+          <div class="product-badge badge-used">Fairly Used</div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Laptop</div>
+          <div class="product-name">Dell XPS 15</div>
+          <div class="product-specs">15.6" OLED · Intel i7 · 16GB RAM · 512GB SSD</div>
+          <div class="product-footer">
+            <div class="product-price">Call for Price</div>
+            <div class="product-btn" onclick="callNow()">Order Now</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-img">
+          🛰️
+          <div class="product-badge badge-new">Available</div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Internet</div>
+          <div class="product-name">Starlink Standard Kit</div>
+          <div class="product-specs">200–500 Mbps · Low Latency · Nationwide Coverage</div>
+          <div class="product-footer">
+            <div class="product-price">Call for Price</div>
+            <div class="product-btn" onclick="callNow()">Order Now</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-img">
+          📱
+          <div class="product-badge badge-new">Brand New</div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Android</div>
+          <div class="product-name">Tecno Phantom X2 Pro</div>
+          <div class="product-specs">6.8" AMOLED · Dimensity 9000 · 256GB · 5G</div>
+          <div class="product-footer">
+            <div class="product-price">Call for Price</div>
+            <div class="product-btn" onclick="callNow()">Order Now</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal reveal-delay-3">
+        <div class="product-img">
+          🎧
+          <div class="product-badge badge-new">Brand New</div>
+        </div>
+        <div class="product-body">
+          <div class="product-category">Accessories</div>
+          <div class="product-name">AirPods Pro 2nd Gen</div>
+          <div class="product-specs">Active Noise Cancellation · USB-C · Adaptive Audio</div>
+          <div class="product-footer">
+            <div class="product-price">Call for Price</div>
+            <div class="product-btn" onclick="callNow()">Order Now</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;" class="reveal">
+      <a href="tel:08133710778" class="btn-primary" style="display:inline-flex;">
+        📞 Call to See Full Inventory
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ═══════════════════════════════════════
+     WHY CHOOSE US
+═══════════════════════════════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center; max-width:600px; margin:0 auto 3.5rem;">
+      <div class="section-tag">Our Promise</div>
+      <h2 class="section-title">Why Choose <span style="background:linear-gradient(135deg,#3B82F6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Tech By Drey?</span></h2>
+      <p class="section-sub" style="margin:0 auto">We're not just a store — we're your trusted tech partner, committed to quality, value, and your satisfaction every single time.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🔒</div>
+        <h3>Trusted Gadget Dealer</h3>
+        <p>Verified seller in Computer Village, Ikeja with a proven track record of genuine products and honest pricing. Hundreds of satisfied customers nationwide.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">🚚</div>
+        <h3>Nationwide Delivery</h3>
+        <p>We ship to all 36 states across Nigeria. Reliable logistics partners ensure your device reaches you safely and on time, wherever you are.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">💰</div>
+        <h3>Affordable Prices</h3>
+        <p>Best prices in Computer Village — guaranteed. No hidden charges. We believe premium tech should be accessible to everyone.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">⚡</div>
+        <h3>Fast Response</h3>
+        <p>Reach us via call, Snapchat, or WhatsApp and get a response in minutes. Your questions answered, your orders processed immediately.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon">✅</div>
+        <h3>Quality Assurance</h3>
+        <p>Every device — new or fairly used — is thoroughly inspected before sale. We test, verify, and guarantee the quality of every gadget we sell.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">📦</div>
+        <h3>Original Devices Only</h3>
+        <p>We sell only original, authentic devices. No clones, no fakes, no scams. Your investment is protected with every purchase from Tech By Drey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ═══════════════════════════════════════
+     STARLINK
+═══════════════════════════════════════ -->
+<section class="starlink" id="starlink">
+  <div class="starlink-bg"></div>
+  <!-- STARS -->
+  <div class="starfield" id="starfield"></div>
+
+  <div class="container">
+    <div class="starlink-inner">
+      <div class="reveal">
+        <div class="section-tag">Internet Freedom</div>
+        <h2 class="section-title">Fast Internet <span style="background:linear-gradient(135deg,#06B6D4,#3B82F6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Anywhere</span> with Starlink</h2>
+        <p style="color:var(--text2);line-height:1.7;font-size:1rem;margin-bottom:1rem;">
+          Tired of slow internet? Starlink delivers high-speed, low-latency broadband connectivity from space — anywhere in Nigeria. Whether you're in Lagos, Abuja, or your hometown village, Starlink keeps you connected.
+        </p>
+        <p style="color:var(--text2);line-height:1.7;font-size:1rem;">
+          Tech By Drey offers genuine Starlink kits with full setup support. We handle everything from procurement to installation guidance so you get online fast.
+        </p>
+
+        <div class="speed-badge">
+          <div>
+            <div class="speed-num">200+</div>
+            <div style="font-size:0.7rem;color:var(--text3)">Download</div>
+          </div>
+          <div style="width:1px;height:40px;background:var(--border);"></div>
+          <div>
+            <div class="speed-num">25+</div>
+            <div style="font-size:0.7rem;color:var(--text3)">Upload</div>
+          </div>
+          <div style="width:1px;height:40px;background:var(--border);"></div>
+          <div>
+            <div class="speed-num">30ms</div>
+            <div style="font-size:0.7rem;color:var(--text3)">Latency</div>
+          </div>
+          <div>
+            <div class="speed-info" style="font-size:0.85rem;color:var(--text2)">Mbps speeds<br>nationwide coverage</div>
+          </div>
+        </div>
+
+        <div class="starlink-features">
+          <div class="starlink-feat">
+            <div class="feat-check">✓</div>
+            Nationwide availability across all 36 states
+          </div>
+          <div class="starlink-feat">
+            <div class="feat-check">✓</div>
+            Works in remote areas with no cable internet
+          </div>
+          <div class="starlink-feat">
+            <div class="feat-check">✓</div>
+            Easy self-setup — no technician needed
+          </div>
+          <div class="starlink-feat">
+            <div class="feat-check">✓</div>
+            100% genuine Starlink hardware guaranteed
+          </div>
+          <div class="starlink-feat">
+            <div class="feat-check">✓</div>
+            Setup support included with every purchase
+          </div>
+        </div>
+
+        <div style="margin-top:2rem;">
+          <a href="tel:08133710778" class="btn-primary" style="display:inline-flex;">
+            🛰️ Order Starlink Kit
+          </a>
+        </div>
+      </div>
+
+      <div class="starlink-visual reveal reveal-delay-2">
+        <div class="dish-container">
+          <div class="dish-ring"></div>
+          <div class="dish-ring"></div>
+          <div class="dish-ring"></div>
+          <div class="dish-center">🛰️</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ═══════════════════════════════════════
+     DELIVERY
+═══════════════════════════════════════ -->
+<section id="delivery">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;max-width:550px;margin:0 auto 1rem;">
+      <div class="section-tag">Logistics</div>
+      <h2 class="section-title">Nationwide Delivery Across <span style="background:linear-gradient(135deg,#3B82F6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Nigeria</span></h2>
+      <p class="section-sub" style="margin:0 auto">Order from anywhere in Nigeria and receive your gadget safely at your doorstep. Fast, reliable, and fully tracked.</p>
+    </div>
+
+    <div class="delivery-grid">
+      <div class="delivery-card reveal">
+        <span class="delivery-icon">🚀</span>
+        <h3>Fast Processing</h3>
+        <p>Orders processed within 24 hours of payment confirmation. We move fast so you don't wait.</p>
+      </div>
+      <div class="delivery-card reveal reveal-delay-1">
+        <span class="delivery-icon">🔐</span>
+        <h3>Secure Transactions</h3>
+        <p>Safe payment methods. Bank transfer, USSD, or mobile banking — all transactions are encrypted and protected.</p>
+      </div>
+      <div class="delivery-card reveal reveal-delay-2">
+        <span class="delivery-icon">📦</span>
+        <h3>Safe Packaging</h3>
+        <p>Every device is carefully packaged to prevent damage during transit. Your gadget arrives in perfect condition.</p>
+      </div>
+      <div class="delivery-card reveal reveal-delay-3">
+        <span class="delivery-icon">🎧</span>
+        <h3>24/7 Support</h3>
+        <p>Have questions? Reach us anytime via call or Snapchat. We're always available to assist you throughout the process.</p>
+      </div>
+    </div>
+
+    <div class="delivery-map reveal" style="margin-top:2rem;">
+      <div class="nigeria-map">
+        <div class="map-shape">
+          🇳🇬
+          <div class="map-dot d1"></div>
+          <div class="map-dot d2"></div>
+          <div class="map-dot d3"></div>
+          <div class="map-dot d4"></div>
+          <div class="map-dot d5"></div>
+        </div>
+      </div>
+      <div class="delivery-map-text">
+        <h3>Delivering to All 36 States + FCT</h3>
+        <p>From Lagos to Kano, Port Harcourt to Maiduguri — Tech By Drey ships nationwide. Our trusted logistics partners handle deliveries to every state in Nigeria. Fast, tracked, and fully insured.</p>
+        <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.85rem;color:var(--text2);">
+            <span style="color:var(--cyan)">✓</span> Lagos & Abuja (Same Day)
+          </div>
+          <div style="display:flex;align-items:center;gap:0.5rem;font-size:0.85rem;color:var(--text2);">
+            <span style="color:var(--cyan)">✓</span> Other States (1-3 Days)
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ═══════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════ -->
+<section class="testimonials" id="reviews">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;max-width:520px;margin:0 auto 3.5rem;">
+      <div class="section-tag">Customer Reviews</div>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p class="section-sub" style="margin:0 auto">Real reviews from real customers across Nigeria. See why hundreds trust Tech By Drey.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>Ordered an iPhone 15 Pro and it arrived perfectly packaged within 2 days. The phone is 100% original with all accessories intact. Tech By Drey is the real deal!</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">A</div>
+          <div>
+            <div class="reviewer-name">Adaeze O.</div>
+            <div class="reviewer-loc">📍 Enugu State</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="stars">★★★★★</div>
+        <p>Got my Starlink kit from Drey and the setup was super easy. Internet speed is insane — over 180Mbps in my area. Best investment I've made this year!</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">K</div>
+          <div>
+            <div class="reviewer-name">Kunle B.</div>
+            <div class="reviewer-loc">📍 Ogun State</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="stars">★★★★★</div>
+        <p>Very trustworthy seller! Bought a fairly used MacBook Pro and it's been amazing. Honestly looks brand new. Will definitely come back for more. Highly recommend!</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">F</div>
+          <div>
+            <div class="reviewer-name">Fatima M.</div>
+            <div class="reviewer-loc">📍 Kano State</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>I was scared to buy online but Drey reassured me. My Samsung Galaxy S25 arrived the next day, sealed in original box. Price was the best I found anywhere!</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">E</div>
+          <div>
+            <div class="reviewer-name">Emeka J.</div>
+            <div class="reviewer-loc">📍 Rivers State</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="stars">★★★★★</div>
+        <p>Response was instant! Got an AirPods Pro for my wife's birthday. Came with full warranty card. Tech By Drey is not like those fake dealers, these guys are legit!</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">T</div>
+          <div>
+            <div class="reviewer-name">Tunde A.</div>
+            <div class="reviewer-loc">📍 Osun State</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="stars">★★★★★</div>
+        <p>Bought a Dell laptop for my coding bootcamp. Grade A condition, works perfectly. The price was way cheaper than every other option. Super happy with this purchase!</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">N</div>
+          <div>
+            <div class="reviewer-name">Ngozi C.</div>
+            <div class="reviewer-loc">📍 Delta State</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="glow-line"></div>
+
+<!-- ═══════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════ -->
+<section class="contact" id="contact">
+  <div class="contact-bg"></div>
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;max-width:520px;margin:0 auto 3.5rem;">
+      <div class="section-tag">Get In Touch</div>
+      <h2 class="section-title">Reach Out to <span style="background:linear-gradient(135deg,#3B82F6,#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Tech By Drey</span></h2>
+      <p class="section-sub" style="margin:0 auto">We're always available to help. Reach us via call, Snapchat, or chat. Get a response in minutes.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-card reveal" style="margin-bottom:1.5rem;">
+          <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;">Business Information</h3>
+
+          <div class="contact-info-item">
+            <div class="contact-icon-box">🏪</div>
+            <div class="contact-info-text">
+              <strong>Business Name</strong>
+              <span>Tech By Drey</span>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-icon-box">📍</div>
+            <div class="contact-info-text">
+              <strong>Location</strong>
+              <span>Computer Village, Ikeja, Lagos</span>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-icon-box">📞</div>
+            <div class="contact-info-text">
+              <strong>Phone Number</strong>
+              <span>0813 371 0778</span>
+            </div>
+          </div>
+
+          <div class="contact-info-item" style="margin-bottom:0;">
+            <div class="contact-icon-box">👻</div>
+            <div class="contact-info-text">
+              <strong>Snapchat</strong>
+              <span>@raheem_snaps</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <div class="contact-btns">
+            <a href="tel:08133710778" class="contact-btn call">
+              <span class="btn-icon">📞</span>
+              <div>
+                <div style="font-size:0.75rem;opacity:0.8;font-weight:400;">Click to Call</div>
+                <div>0813 371 0778</div>
+              </div>
+            </a>
+            <a href="https://snapchat.com/add/raheem_snaps" target="_blank" class="contact-btn snap">
+              <span class="btn-icon">👻</span>
+              <div>
+                <div style="font-size:0.75rem;opacity:0.7;font-weight:400;">Chat on Snapchat</div>
+                <div>@raheem_snaps</div>
+              </div>
+            </a>
+            <a href="https://wa.me/2348133710778?text=Hi%20Tech%20By%20Drey!%20I%27m%20interested%20in%20buying%20a%20gadget." target="_blank" class="contact-btn chat">
+              <span class="btn-icon">💬</span>
+              <div>
+                <div style="font-size:0.75rem;opacity:0.8;font-weight:400;">WhatsApp Chat</div>
+                <div>Send a Message</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="contact-map-widget">
+          <div class="map-widget-bg"></div>
+          <div class="map-pin-card">
+            <span class="pin-icon">📍</span>
+            <h3>Tech By Drey</h3>
+            <p>Computer Village, Ikeja, Lagos</p>
+            <p style="font-size:0.78rem;color:var(--text3);margin-top:0.5rem;">Nigeria's #1 Gadget Hub</p>
+          </div>
+        </div>
+
+        <div style="margin-top:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.5rem;">
+          <h4 style="font-size:0.9rem;font-weight:700;margin-bottom:1rem;">Business Hours</h4>
+          <div style="display:flex;flex-direction:column;gap:0.6rem;">
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+              <span style="color:var(--text2)">Monday – Saturday</span>
+              <span style="color:var(--cyan);font-weight:600;">8:00 AM – 7:00 PM</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+              <span style="color:var(--text2)">Sunday</span>
+              <span style="color:var(--text3)">Closed</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;">
+              <span style="color:var(--text2)">Online Orders</span>
+              <span style="color:var(--cyan);font-weight:600;">24/7 Available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="margin-bottom:0.5rem;">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-text" style="font-size:1.1rem;">Tech By <span>Drey</span></div>
+      </div>
+      <p>Your trusted plug for premium gadgets and Starlink devices in Computer Village, Ikeja. New & fairly used — all verified, all original.</p>
+      <div class="footer-socials">
+        <a href="https://snapchat.com/add/raheem_snaps" target="_blank" class="social-btn" title="Snapchat">👻</a>
+        <a href="https://wa.me/2348133710778" target="_blank" class="social-btn" title="WhatsApp">💬</a>
+        <a href="tel:08133710778" class="social-btn" title="Call">📞</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul class="footer-links">
+        <li><a href="#products">iPhones</a></li>
+        <li><a href="#products">Android Phones</a></li>
+        <li><a href="#products">MacBooks</a></li>
+        <li><a href="#products">Windows Laptops</a></li>
+        <li><a href="#starlink">Starlink Kits</a></li>
+        <li><a href="#products">Accessories</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Why Choose Us</a></li>
+        <li><a href="#delivery">Delivery Info</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="tel:08133710778">📞 0813 371 0778</a></li>
+        <li><a href="https://snapchat.com/add/raheem_snaps" target="_blank">👻 @raheem_snaps</a></li>
+        <li><a href="#">📍 Computer Village, Ikeja</a></li>
+        <li><a href="#">🕐 Mon–Sat, 8am–7pm</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 <span>Tech By Drey</span>. All rights reserved. Computer Village, Ikeja, Lagos, Nigeria.</p>
+    <p>Built with ❤️ for the <span>Nigerian Tech Community</span></p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════ -->
+<script>
+// NAVBAR SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// MOBILE MENU
+let menuOpen = false;
+function toggleMenu() {
+  menuOpen = !menuOpen;
+  const menu = document.getElementById('mobileMenu');
+  const hamburger = document.getElementById('hamburger');
+  if (menuOpen) {
+    menu.classList.add('open');
+    menu.style.display = 'block';
+  } else {
+    menu.classList.remove('open');
+    setTimeout(() => { if (!menuOpen) menu.style.display = 'none'; }, 400);
+  }
+  const spans = hamburger.querySelectorAll('span');
+  if (menuOpen) {
+    spans[0].style.transform = 'rotate(45deg) translate(5px,5px)';
+    spans[1].style.opacity = '0';
+    spans[2].style.transform = 'rotate(-45deg) translate(5px,-5px)';
+  } else {
+    spans[0].style.transform = '';
+    spans[1].style.opacity = '1';
+    spans[2].style.transform = '';
+  }
+}
+
+// SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// ANIMATED COUNTERS
+const counters = document.querySelectorAll('.counter');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const target = parseInt(entry.target.dataset.target);
+      const suffix = target >= 1000 ? '+' : target === 36 ? '' : '+';
+      let current = 0;
+      const increment = target / 60;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          entry.target.textContent = target.toLocaleString() + suffix;
+          clearInterval(timer);
+        } else {
+          entry.target.textContent = Math.floor(current).toLocaleString() + suffix;
+        }
+      }, 25);
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => counterObserver.observe(c));
+
+// CATEGORY TABS
+const tabs = document.querySelectorAll('.tab');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// GENERATE STARS
+const starfield = document.getElementById('starfield');
+if (starfield) {
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      --dur: ${2 + Math.random() * 4}s;
+      --delay: ${-Math.random() * 4}s;
+      width: ${Math.random() < 0.3 ? 3 : 2}px;
+      height: ${Math.random() < 0.3 ? 3 : 2}px;
+      opacity: ${0.1 + Math.random() * 0.5};
+    `;
+    starfield.appendChild(star);
+  }
+}
+
+// CALL FUNCTION
+function callNow() {
+  window.location.href = 'tel:08133710778';
+}
+
+// SMOOTH SCROLL OFFSET FOR FIXED NAV
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 80;
+      window.scrollTo({ top: target.offsetTop - offset, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
